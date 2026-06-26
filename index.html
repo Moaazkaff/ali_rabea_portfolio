@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ali Rabea Ahmed — Data Analyst</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --surface:#FFFFFF;
+    --ink:#11151C;
+    --ink-soft:#5B6472;
+    --ink-faint:#8B93A1;
+    --line:#E2E5EA;
+    --accent:#2E5EFF;
+    --accent-deep:#1B3FCC;
+    --accent-soft:#EAF0FF;
+    --radius:14px;
+    --maxw:1080px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{font-family:'Space Grotesk',sans-serif;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px;}
+  section{padding:96px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.78rem;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--accent);
+    display:flex;align-items:center;gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block;}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;}
+
+  /* NAV */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(246,247,249,.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{
+    max-width:var(--maxw);margin:0 auto;padding:18px 28px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .logo{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:-.02em;}
+  .logo span{color:var(--accent);}
+  nav ul{display:flex;gap:34px;list-style:none;}
+  nav a{font-size:.92rem;color:var(--ink-soft);font-weight:500;transition:color .2s;}
+  nav a:hover{color:var(--ink);}
+  .nav-cta{
+    font-family:'IBM Plex Mono',monospace;font-size:.82rem;
+    border:1px solid var(--ink);padding:8px 16px;border-radius:8px;
+    transition:background .2s,color .2s;
+  }
+  .nav-cta:hover{background:var(--ink);color:var(--surface);}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;flex-direction:column;gap:5px;}
+  .menu-toggle span{width:22px;height:2px;background:var(--ink);display:block;}
+
+  /* HERO */
+  .hero{padding:88px 0 80px;}
+  .hero-inner{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center;}
+  .hero h1{font-size:clamp(2.4rem,5vw,3.6rem);line-height:1.05;letter-spacing:-.02em;margin-bottom:18px;}
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero p.lede{color:var(--ink-soft);font-size:1.08rem;max-width:480px;margin-bottom:34px;}
+  .btn-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:40px;}
+  .btn{
+    padding:13px 24px;border-radius:9px;font-weight:600;font-size:.95rem;
+    display:inline-flex;align-items:center;gap:8px;transition:transform .15s,box-shadow .15s;
+  }
+  .btn-primary{background:var(--ink);color:var(--surface);}
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 24px -8px rgba(17,21,28,.35);}
+  .btn-ghost{border:1px solid var(--line);background:var(--surface);}
+  .btn-ghost:hover{border-color:var(--ink);}
+  .stat-row{display:flex;gap:34px;}
+  .stat .num{font-family:'Space Grotesk',sans-serif;font-size:1.6rem;font-weight:700;}
+  .stat .lab{font-size:.78rem;color:var(--ink-faint);text-transform:uppercase;letter-spacing:.06em;}
+
+  /* Signature: animated bar-chart visual */
+  .chart-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 24px 22px;box-shadow:0 20px 50px -30px rgba(17,21,28,.25);
+  }
+  .chart-card .chart-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;}
+  .chart-card .chart-head .title{font-size:.85rem;font-weight:600;color:var(--ink-soft);}
+  .chart-card .chart-head .pct{font-family:'IBM Plex Mono',monospace;color:var(--accent);font-size:.85rem;}
+  .bars{display:flex;align-items:flex-end;gap:9px;height:140px;}
+  .bars .bar{flex:1;background:linear-gradient(180deg,var(--accent),var(--accent-deep));border-radius:5px 5px 2px 2px;height:6%;transition:height 1.1s cubic-bezier(.16,1,.3,1);}
+  .bars .bar.alt{background:var(--accent-soft);}
+  .chart-card .legend{display:flex;justify-content:space-between;margin-top:14px;font-size:.72rem;color:var(--ink-faint);font-family:'IBM Plex Mono',monospace;}
+
+  /* SECTION HEADERS */
+  .sec-head{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:48px;gap:24px;flex-wrap:wrap;}
+  .sec-head h2{font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:-.01em;}
+  .sec-head p{color:var(--ink-soft);max-width:380px;font-size:.96rem;}
+  hr.div{border:none;border-top:1px solid var(--line);}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;}
+  .about-text p{color:var(--ink-soft);margin-bottom:16px;}
+  .about-meta{display:flex;flex-direction:column;gap:18px;}
+  .meta-item{
+    background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:16px 18px;
+    display:flex;justify-content:space-between;align-items:center;
+  }
+  .meta-item .k{font-size:.82rem;color:var(--ink-faint);}
+  .meta-item .v{font-family:'IBM Plex Mono',monospace;font-size:.86rem;font-weight:500;}
+
+  /* SKILLS */
+  .skills-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .skill-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px 20px;}
+  .skill-card h3{font-size:.95rem;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .skill-card h3::before{content:"";width:6px;height:6px;background:var(--accent);border-radius:1px;}
+  .pill-list{display:flex;flex-wrap:wrap;gap:7px;}
+  .pill{
+    font-family:'IBM Plex Mono',monospace;font-size:.74rem;color:var(--ink-soft);
+    background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:5px 9px;
+  }
+
+  /* PROJECTS */
+  .projects-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;}
+  .proj-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;display:flex;flex-direction:column;gap:16px;transition:border-color .2s,transform .2s;
+  }
+  .proj-card:hover{border-color:var(--accent);transform:translateY(-3px);}
+  .proj-top{display:flex;justify-content:space-between;align-items:flex-start;}
+  .proj-tag{font-family:'IBM Plex Mono',monospace;font-size:.7rem;color:var(--accent);background:var(--accent-soft);padding:4px 9px;border-radius:5px;}
+  .proj-card h3{font-size:1.15rem;}
+  .proj-card .desc{color:var(--ink-soft);font-size:.92rem;}
+  .spark{display:flex;align-items:flex-end;gap:4px;height:36px;}
+  .spark i{flex:1;background:var(--accent-soft);border-radius:2px 2px 0 0;display:block;}
+  .proj-tech{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;}
+
+  /* CONTACT */
+  .contact-box{
+    background:var(--ink);color:var(--surface);border-radius:20px;padding:56px 48px;
+    display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  }
+  .contact-box h2{color:var(--surface);font-size:clamp(1.7rem,3vw,2.3rem);margin-bottom:14px;}
+  .contact-box p{color:#A9AFBB;max-width:420px;}
+  .contact-links{display:flex;flex-direction:column;gap:14px;}
+  .contact-links a{
+    display:flex;justify-content:space-between;align-items:center;
+    border:1px solid #2A2F39;border-radius:10px;padding:14px 18px;font-size:.92rem;transition:border-color .2s,background .2s;
+  }
+  .contact-links a:hover{border-color:var(--accent);background:#181C24;}
+  .contact-links .k{color:#7B8290;font-family:'IBM Plex Mono',monospace;font-size:.76rem;}
+
+  footer{padding:34px 0;text-align:center;color:var(--ink-faint);font-size:.82rem;}
+
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  @media (max-width:860px){
+    section{padding:64px 0;}
+    .hero-inner,.about{grid-template-columns:1fr;}
+    .hero-inner{gap:36px;}
+    .skills-grid{grid-template-columns:repeat(2,1fr);}
+    .projects-grid{grid-template-columns:1fr;}
+    .contact-box{grid-template-columns:1fr;padding:40px 28px;}
+    nav ul{display:none;}
+    .menu-toggle{display:flex;}
+  }
+  @media (max-width:480px){
+    .skills-grid{grid-template-columns:1fr 1fr;}
+    .stat-row{gap:22px;}
+    .btn-row{width:100%;}
+    .btn{flex:1;justify-content:center;}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="logo">ALI<span>.</span>RABEA</div>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="#contact">Get in touch</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap hero-inner">
+    <div>
+      <div class="eyebrow">Data Analyst</div>
+      <h1>Raw data becomes <em>clear decisions.</em></h1>
+      <p class="lede">I clean, model, and visualize data with SQL, Python, and Power BI — turning messy datasets into dashboards people actually use to decide things.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#projects">View projects →</a>
+        <a class="btn btn-ghost" href="mailto:ali1234554321t@gmail.com">Email me</a>
+      </div>
+      <div class="stat-row">
+        <div class="stat"><div class="num">5+</div><div class="lab">Dashboards built</div></div>
+        <div class="stat"><div class="num">3</div><div class="lab">Core BI tools</div></div>
+        <div class="stat"><div class="num">2023</div><div class="lab">Started at BSU</div></div>
+      </div>
+    </div>
+    <div class="chart-card reveal">
+      <div class="chart-head">
+        <div class="title">Monthly revenue trend</div>
+        <div class="pct">+24.6%</div>
+      </div>
+      <div class="bars" id="heroBars">
+        <div class="bar" data-h="38"></div>
+        <div class="bar alt" data-h="52"></div>
+        <div class="bar" data-h="44"></div>
+        <div class="bar" data-h="68"></div>
+        <div class="bar alt" data-h="58"></div>
+        <div class="bar" data-h="80"></div>
+        <div class="bar alt" data-h="71"></div>
+        <div class="bar" data-h="92"></div>
+      </div>
+      <div class="legend"><span>JAN</span><span>MAR</span><span>MAY</span><span>JUL</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="about">
+  <div class="wrap about">
+    <div class="reveal">
+      <div class="eyebrow">About</div>
+      <h2 style="margin-bottom:20px;">A bit about how I work</h2>
+      <div class="about-meta">
+        <div class="meta-item"><span class="k">Based in</span><span class="v">Cairo / Beni Suef, EG</span></div>
+        <div class="meta-item"><span class="k">Focus</span><span class="v">Data Analysis &amp; BI</span></div>
+        <div class="meta-item"><span class="k">Studying at</span><span class="v">Beni Suef University</span></div>
+        <div class="meta-item"><span class="k">Languages</span><span class="v">Arabic (Native), English</span></div>
+      </div>
+    </div>
+    <div class="about-text reveal">
+      <p>I'm a data analyst studying Computer Science &amp; AI at the Faculty of Computers and Artificial Intelligence, Beni Suef University. My work centers on taking messy, raw datasets and turning them into something a business can actually act on.</p>
+      <p>That means cleaning and transforming data with Excel and SQL, modeling it with Python, and building interactive dashboards in Power BI that surface trends, top performers, and seasonal patterns — without making the reader dig for them.</p>
+      <p>I trained intensively in data analysis at the National Telecommunication Institute (NTI), and since then I've kept building: every project below started as a flat spreadsheet and ended as a dashboard someone could actually use to make a call.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Skills</div>
+        <h2>What I work with</h2>
+      </div>
+      <p>The core analysis toolkit, the querying layer underneath it, and the soft skills that keep a project on track.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card reveal">
+        <h3>Data Analysis Core</h3>
+        <div class="pill-list">
+          <span class="pill">Data Cleaning</span><span class="pill">Visualization</span>
+          <span class="pill">Statistical Analysis</span><span class="pill">ETL</span><span class="pill">Data Modelling</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Databases &amp; Querying</h3>
+        <div class="pill-list">
+          <span class="pill">SQL</span><span class="pill">Power Query</span><span class="pill">DAX</span>
+          <span class="pill">Relational DBs</span><span class="pill">Transformation</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Programming &amp; Tools</h3>
+        <div class="pill-list">
+          <span class="pill">Python</span><span class="pill">Pandas</span><span class="pill">NumPy</span>
+          <span class="pill">Matplotlib</span><span class="pill">Power BI</span><span class="pill">Excel</span><span class="pill">SQL Server</span>
+        </div>
+      </div>
+      <div class="skill-card reveal">
+        <h3>Soft Skills</h3>
+        <div class="pill-list">
+          <span class="pill">Problem Solving</span><span class="pill">Analytical Thinking</span>
+          <span class="pill">Communication</span><span class="pill">Time Management</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <div class="eyebrow">Projects</div>
+        <h2>Dashboards I've built</h2>
+      </div>
+      <p>Each one follows the same path: clean the raw data, model the metrics, then visualize it so the insight is obvious at a glance.</p>
+    </div>
+    <div class="projects-grid">
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Pizza Sales Analysis</h3><span class="proj-tag">NTI Project</span></div>
+        <p class="desc">Cleaned and transformed raw sales data to surface top-selling pizzas, monthly trends, and customer ordering patterns.</p>
+        <div class="spark"><i style="height:30%"></i><i style="height:55%"></i><i style="height:40%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:60%"></i></div>
+        <div class="proj-tech"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power BI</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Phone Sales Analysis</h3><span class="proj-tag">NTI Project</span></div>
+        <p class="desc">Tracked top-selling phone models and revenue trends across categories, with calculated metrics built in DAX.</p>
+        <div class="spark"><i style="height:45%"></i><i style="height:35%"></i><i style="height:65%"></i><i style="height:50%"></i><i style="height:85%"></i><i style="height:72%"></i></div>
+        <div class="proj-tech"><span class="pill">SQL</span><span class="pill">Power BI</span><span class="pill">DAX</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Adidas Sales Analysis</h3><span class="proj-tag">Personal Project</span></div>
+        <p class="desc">Analyzed regional sales and seasonal demand to find best-selling product lines and inventory opportunities.</p>
+        <div class="spark"><i style="height:60%"></i><i style="height:40%"></i><i style="height:80%"></i><i style="height:55%"></i><i style="height:95%"></i><i style="height:65%"></i></div>
+        <div class="proj-tech"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Excel</span></div>
+      </div>
+
+      <div class="proj-card reveal">
+        <div class="proj-top"><h3>Cafe Sales Analysis</h3><span class="proj-tag">Personal Project</span></div>
+        <p class="desc">Tracked daily revenue, peak ordering hours, and preferred drink sizes to support menu and pricing decisions.</p>
+        <div class="spark"><i style="height:50%"></i><i style="height:75%"></i><i style="height:35%"></i><i style="height:60%"></i><i style="height:45%"></i><i style="height:88%"></i></div>
+        <div class="proj-tech"><span class="pill">SQL</span><span class="pill">Power BI</span><span class="pill">DAX</span></div>
+      </div>
+
+      <div class="proj-card reveal" style="grid-column:span 2;">
+        <div class="proj-top"><h3>Messi vs Ronaldo Performance Analysis</h3><span class="proj-tag">Personal Project</span></div>
+        <p class="desc">Compared goals, assists, and match efficiency across seasons, clubs, and competitions to evaluate playing-style differences between the two players — a head-to-head dashboard built from cleaned historical football data.</p>
+        <div class="spark"><i style="height:55%"></i><i style="height:80%"></i><i style="height:42%"></i><i style="height:90%"></i><i style="height:65%"></i><i style="height:48%"></i><i style="height:75%"></i><i style="height:60%"></i></div>
+        <div class="proj-tech"><span class="pill">SQL</span><span class="pill">Python</span><span class="pill">Power BI</span><span class="pill">Matplotlib</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<hr class="div">
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <div>
+        <div class="eyebrow" style="color:#8FA6FF;">Contact</div>
+        <h2>Let's talk about your data.</h2>
+        <p>Whether it's a messy spreadsheet or a dashboard you've been meaning to build — happy to take a look.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:ali1234554321t@gmail.com"><span>ali1234554321t@gmail.com</span><span class="k">EMAIL</span></a>
+        <a href="tel:+201141020413"><span>+20 114 102 0413</span><span class="k">PHONE</span></a>
+        <a href="https://www.linkedin.com/in/ali-rabea-270391306" target="_blank" rel="noopener"><span>LinkedIn Profile</span><span class="k">SOCIAL</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Ali Rabea Ahmed. All rights reserved.</footer>
+
+<script>
+  // Animate hero bars on load
+  window.addEventListener('load',()=>{
+    document.querySelectorAll('#heroBars .bar').forEach(bar=>{
+      const h = bar.getAttribute('data-h');
+      requestAnimationFrame(()=> setTimeout(()=> bar.style.height = h+'%', 80));
+    });
+  });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el=> obs.observe(el));
+</script>
+
+</body>
+</html>
